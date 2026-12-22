@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>冬至快乐</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(circle at 50% 0,#1e3a5f,#0d1730 50%,#070a18);color:#e6eefc;overflow-x:hidden}
+#s{position:fixed;inset:0;z-index:1;pointer-events:none}
+.card{position:relative;z-index:2;width:100%;max-width:400px;padding:34px 22px 26px;text-align:center;border-radius:28px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 70px rgba(0,0,0,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.emoji{font-size:58px;display:inline-block;animation:float 3.8s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-11px) rotate(5deg)}}
+.tag{margin-top:14px;font-size:13px;letter-spacing:4px;color:#8fa8c9}
+h1{margin-top:8px;font-size:46px;letter-spacing:8px;font-weight:700;background:linear-gradient(180deg,#fff,#ffd9a0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.to{display:none;margin-top:12px;font-size:15px;color:#ffd9a0}
+.msg{margin:22px 0 8px;min-height:90px;font-size:17px;line-height:1.85;transition:.26s}
+.btn{padding:13px 30px;border:none;border-radius:999px;font-size:16px;font-weight:600;color:#7a3a10;background:linear-gradient(135deg,#ffe3aa,#ffb765);box-shadow:0 12px 28px rgba(255,165,70,.32)}
+.btn:active{transform:scale(.94)}
+.foot{margin-top:24px;font-size:12.5px;color:#6b7f9e;line-height:1.8}
+.foot b{color:#9fb4d0;font-weight:500}
+</style>
+</head>
+<body>
+<canvas id="s"></canvas>
+<main class="card">
+  <div class="emoji">🥟</div>
+  <div class="tag">今日冬至</div>
+  <h1>冬至快乐</h1>
+  <p class="to" id="to"></p>
+  <p class="msg" id="msg">冬至到，愿你三冬暖，愿你春不寒。</p>
+  <button class="btn" id="btn">换一句祝福 ✨</button>
+  <div class="foot" id="foot">愿这个冬天，有人问你粥可温</div>
+</main>
+<script>
+(function(){
+  var c=document.getElementById('s'),x=c.getContext('2d'),W,H,d=Math.min(devicePixelRatio||1,2),f=[];
+  function R(){W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(d,0,0,d,0,0);f=[];var n=Math.min(80,Math.max(28,Math.round(W*H/16000)));for(var i=0;i<n;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.8,v:Math.random()*.55+.25,a:Math.random()*.45+.22,p:Math.random()*6.28})}
+  function L(t){x.clearRect(0,0,W,H);for(var i=0;i<f.length;i++){var o=f[i];o.y+=o.v;o.x+=Math.sin(t/1500+o.p)*.32;if(o.y>H+6){o.y=-6;o.x=Math.random()*W}x.beginPath();x.arc(o.x,o.y,o.r,0,6.28);x.fillStyle='rgba(255,255,255,'+o.a+')';x.fill()}requestAnimationFrame(L)}
+  R();addEventListener('resize',R);requestAnimationFrame(L);
+
+  var m=['冬至到，愿你三冬暖，愿你春不寒。','一碗汤圆，团团圆圆；一盘饺子，岁岁平安。','从今天起，白昼渐长，好运也渐长。','天寒地冻的日子里，愿你有人牵挂，有热汤喝。','冬至大如年，人间小团圆。祝你平安喜乐。','愿你吃下的每一口热乎，都变成来年的好运气。','愿你被这个冬天温柔以待，被新的一年格外偏爱。','今日宜吃饺子，宜喝热汤，宜想念一个人。'],i=0,el=document.getElementById('msg');
+  document.getElementById('btn').onclick=function(){i=(i+1)%m.length;el.style.opacity=0;setTimeout(function(){el.textContent=m[i];el.style.opacity=1},260)};
+
+  function g(n){var r=new RegExp('[?&]'+n+'=([^&#]*)').exec(location.search);if(!r)return'';try{return decodeURIComponent(r[1].replace(/\+/g,' ')).trim()}catch(e){return''}}
+  var to=g('to'),from=g('from');
+  if(to){var p=document.getElementById('to');p.textContent='致 · '+to;p.style.display='block'}
+  if(from){var q=document.getElementById('foot');q.innerHTML='—— 来自 <b></b> 的冬至祝福';q.querySelector('b').textContent=from}
+})();
+</script>
+</body>
+</html>
